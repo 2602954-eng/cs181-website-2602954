@@ -163,3 +163,32 @@ a.btn:hover {
 .site-footer p {
   margin: 0;
 }
+
+/* Forms */
+label {
+  display: block;
+  font-weight: 600;
+  margin-top: 0.8rem;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: 3px solid var(--accent);
+}
+
+input[type="email"] {
+  border-left: 4px solid var(--accent);
+}
+
+form .btn {
+  margin-top: 1rem;
+}
