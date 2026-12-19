@@ -287,3 +287,15 @@ main > section .intro::first-letter {
 .card .price {
   font-weight: 600;
 }
+/* Gallery columns (mobile-first: 1 column by default) */
+@media (min-width: 600px) {
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 900px) {
+  .card-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
