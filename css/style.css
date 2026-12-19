@@ -209,3 +209,40 @@ form .btn {
   aspect-ratio: 3 / 2;
   margin-bottom: 1rem;
 }
+/* Tables and lists */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card);
+}
+
+th, td {
+  border: 1px solid var(--border);
+  padding: 0.5rem;
+  text-align: left;
+}
+
+th {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+tbody tr:nth-child(even) {
+  background: rgba(242, 169, 0, 0.12);
+}
+
+caption {
+  text-align: left;
+  font-style: italic;
+  padding-bottom: 0.3rem;
+}
+
+ul, ol {
+  padding-left: 1.4rem;
+}
+
+main > section .intro::first-letter {
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--primary);
+}
