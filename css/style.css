@@ -192,3 +192,20 @@ input[type="email"] {
 form .btn {
   margin-top: 1rem;
 }
+
+/* Photos */
+#hero img,
+#story img {
+  width: 100%;
+  max-width: 450px;
+  object-fit: cover;
+}
+
+#hero img {
+  aspect-ratio: 2 / 1;
+}
+
+#story img {
+  aspect-ratio: 3 / 2;
+  margin-bottom: 1rem;
+}

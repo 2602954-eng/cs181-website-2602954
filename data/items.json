@@ -1,0 +1,58 @@
+[
+  {
+    "name": "Sindhri",
+    "category": "Early",
+    "price": 350,
+    "image": "images/sindhri.jpg",
+    "description": "Large golden mango from Sindh. Very sweet, with almost no fibre."
+  },
+  {
+    "name": "Dusehri",
+    "category": "Early",
+    "price": 300,
+    "image": "images/dusehri.jpg",
+    "description": "Small, juicy and very sweet. One of the first mangoes of the season."
+  },
+  {
+    "name": "Anwar Ratol",
+    "category": "Mid",
+    "price": 400,
+    "image": "images/anwar-ratol.jpg",
+    "description": "Small round mango with a strong, honey-like smell and taste."
+  },
+  {
+    "name": "Langra",
+    "category": "Mid",
+    "price": 320,
+    "image": "images/langra.jpg",
+    "description": "Stays green when ripe. Tangy-sweet and loved across Punjab."
+  },
+  {
+    "name": "Sufaida",
+    "category": "Mid",
+    "price": 280,
+    "image": "images/sufaida.jpg",
+    "description": "Light yellow, juicy and easy to find in every market."
+  },
+  {
+    "name": "Chaunsa",
+    "category": "Late",
+    "price": 450,
+    "image": "images/chaunsa.jpg",
+    "description": "The king of mangoes. Super sweet, smooth and rich."
+  },
+  {
+    "name": "Fajri",
+    "category": "Late",
+    "price": 250,
+    "image": "images/fajri.jpg",
+    "description": "Very large mango, great for milkshakes and desserts."
+  },
+  {
+    "name": "Malda",
+    "category": "Late",
+    "price": 270,
+    "image": "images/malda.jpg",
+    "description": "Big, sweet and slightly tangy, ripens near the end of the season."
+  }
+]
