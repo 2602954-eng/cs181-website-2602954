@@ -79,3 +79,11 @@ filterButtons.forEach((button) => {
     applyFilters();
   });
 });
+
+const searchBox = document.getElementById("search-box");
+if (searchBox) {
+  searchBox.addEventListener("input", () => {
+    searchText = searchBox.value.trim().toLowerCase();
+    applyFilters();
+  });
+}
