@@ -322,3 +322,7 @@ main > section .intro::first-letter {
   background: var(--primary);
   color: #ffffff;
 }
+/* Hero button spacing */
+#hero .btn {
+  margin: 0.25rem;
+}
