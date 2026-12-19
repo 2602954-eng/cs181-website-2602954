@@ -110,14 +110,50 @@ a.btn:hover {
 }
 
 /* Navigation (Flexbox) */
+/* Mobile menu: hidden on small screens, shown with the .open class */
+.nav-toggle {
+  display: block;
+  background: none;
+  border: 2px solid #ffffff;
+  border-radius: var(--radius);
+  color: #ffffff;
+  font-size: 1.3rem;
+  padding: 0.1rem 0.6rem;
+  cursor: pointer;
+}
+
+.site-header nav {
+  width: 100%;
+}
+
 .nav-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem;
+  display: none;
+  flex-direction: column;
+  gap: 0.5rem;
   list-style: none;
   margin: 0;
   padding: 0;
+}
+
+.nav-links.open {
+  display: flex;
+}
+
+@media (min-width: 600px) {
+  .nav-toggle {
+    display: none;
+  }
+
+  .site-header nav {
+    width: auto;
+  }
+
+  .nav-links {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.75rem;
+  }
 }
 
 .nav-links a:link,
