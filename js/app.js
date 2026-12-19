@@ -56,3 +56,26 @@ const loadItems = async () => {
 if (cardGrid) {
   loadItems();
 }
+
+// ===== Filter by category and search (array filter) =====
+let currentCategory = "All";
+let searchText = "";
+
+const applyFilters = () => {
+  const result = allItems.filter((item) => {
+    const matchesCategory = currentCategory === "All" || item.category === currentCategory;
+    const matchesSearch = item.name.toLowerCase().includes(searchText);
+    return matchesCategory && matchesSearch;
+  });
+  showCards(result);
+};
+
+const filterButtons = document.querySelectorAll(".filter-btn");
+filterButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    currentCategory = button.dataset.category;
+    filterButtons.forEach((other) => other.classList.remove("active"));
+    button.classList.add("active");
+    applyFilters();
+  });
+});

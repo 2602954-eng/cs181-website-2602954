@@ -299,3 +299,26 @@ main > section .intro::first-letter {
     grid-template-columns: repeat(3, 1fr);
   }
 }
+/* Filter buttons */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+.filter-btn {
+  background: var(--card);
+  color: var(--text);
+  border: 2px solid var(--primary);
+  border-radius: var(--radius);
+  padding: 0.4rem 0.9rem;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background: var(--primary);
+  color: #ffffff;
+}
