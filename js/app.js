@@ -1,1 +1,58 @@
 // Mango Mania - main JavaScript file (features are added step by step)
+// ===== Load the menu from JSON and build the cards (fetch + DOM) =====
+const cardGrid = document.getElementById("card-grid");
+const statusText = document.getElementById("status");
+let allItems = [];
+
+// Build one card for every item using createElement and textContent
+const showCards = (items) => {
+  cardGrid.replaceChildren();
+
+  items.forEach((item) => {
+    const card = document.createElement("article");
+    card.className = "card";
+
+    const image = document.createElement("img");
+    image.src = item.image;
+    image.alt = item.name;
+
+    const title = document.createElement("h3");
+    title.textContent = item.name;
+
+    const tag = document.createElement("p");
+    tag.className = "tag";
+    tag.textContent = item.category;
+
+    const description = document.createElement("p");
+    description.textContent = item.description;
+
+    const price = document.createElement("p");
+    price.className = "price";
+    price.textContent = `Rs. ${item.price} per kg`;
+
+    card.append(image, title, tag, description, price);
+    cardGrid.append(card);
+  });
+
+  statusText.textContent = items.length === 0
+    ? "No mangoes match your search."
+    : `Showing ${items.length} of ${allItems.length} mangoes`;
+};
+
+const loadItems = async () => {
+  try {
+    const response = await fetch("data/items.json");
+    if (!response.ok) {
+      throw new Error(`HTTP error ${response.status}`);
+    }
+    allItems = await response.json();
+    showCards(allItems);
+  } catch (error) {
+    statusText.textContent = `Sorry, the mangoes could not be loaded. If you double-clicked this file, open the project in VS Code and use "Open with Live Server" instead. (${error.message})`;
+  }
+};
+
+// Only run on the gallery page
+if (cardGrid) {
+  loadItems();
+}
