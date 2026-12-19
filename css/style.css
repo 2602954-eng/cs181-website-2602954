@@ -246,3 +246,44 @@ main > section .intro::first-letter {
   font-weight: 600;
   color: var(--primary);
 }
+/* Gallery (CSS Grid) */
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1rem;
+  transition: transform 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+.card > img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--radius);
+  margin-bottom: 0.5rem;
+}
+
+.card .tag::before {
+  content: "\1F37D  ";
+}
+
+.card .tag {
+  color: var(--primary);
+  font-weight: 600;
+  margin: 0;
+}
+
+.card .price {
+  font-weight: 600;
+}
