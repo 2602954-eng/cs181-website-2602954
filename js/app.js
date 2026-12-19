@@ -98,3 +98,23 @@ if (navToggle && navLinks) {
     navToggle.setAttribute("aria-expanded", String(navLinks.classList.contains("open")));
   });
 }
+
+// ===== Dark mode (remembered with localStorage) =====
+const themeToggle = document.getElementById("theme-toggle");
+
+function applyTheme(isDark) {
+  document.body.classList.toggle("dark", isDark);
+  if (themeToggle) {
+    themeToggle.textContent = isDark ? "Light mode" : "Dark mode";
+  }
+}
+
+applyTheme(localStorage.getItem("theme") === "dark");
+
+if (themeToggle) {
+  themeToggle.addEventListener("click", () => {
+    const isDark = !document.body.classList.contains("dark");
+    applyTheme(isDark);
+    localStorage.setItem("theme", isDark ? "dark" : "light");
+  });
+}
