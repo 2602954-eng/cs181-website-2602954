@@ -44,8 +44,7 @@ https://github.com/2602954-eng/cs181-website-2602954
 
 ## Testing
 - All 4 pages pass the W3C Nu HTML Checker with no errors or warnings.
-- Tested in Google Chrome, including the phone-size view in Chrome developer tools.
-- Checked with the browser developer tools console.
+- I tested the website in Google Chrome and Microsoft Edge, and in the Chrome DevTools phone mode (360px wide).
 
 ## Credits
 - **Images:** The photos were found through Google image search for use in this course project. The original photographers and sources are not known, and the photos are illustrative.
