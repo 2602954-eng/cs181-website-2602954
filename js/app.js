@@ -194,3 +194,45 @@ if (backToTop) {
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
 }
+
+// ===== Cookie greeting =====
+function setCookie(cookieName, cookieValue, days) {
+  const expires = new Date(Date.now() + days * 24 * 60 * 60 * 1000).toUTCString();
+  document.cookie = cookieName + "=" + encodeURIComponent(cookieValue) + "; expires=" + expires + "; path=/";
+}
+
+function getCookie(cookieName) {
+  const parts = document.cookie.split("; ");
+  for (const part of parts) {
+    const pair = part.split("=");
+    if (pair[0] === cookieName) {
+      return decodeURIComponent(pair[1]);
+    }
+  }
+  return "";
+}
+
+const greeting = document.getElementById("greeting");
+const nameForm = document.getElementById("name-form");
+const visitorInput = document.getElementById("visitor-name");
+
+function showGreeting() {
+  const savedName = getCookie("visitor");
+  if (greeting && savedName) {
+    greeting.textContent = "Welcome back, " + savedName + "!";
+  }
+}
+
+if (greeting && nameForm && visitorInput) {
+  showGreeting();
+
+  nameForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const enteredName = visitorInput.value.trim();
+    if (enteredName.length > 0) {
+      setCookie("visitor", enteredName, 7);
+      showGreeting();
+      visitorInput.value = "";
+    }
+  });
+}

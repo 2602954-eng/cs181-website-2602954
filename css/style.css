@@ -432,3 +432,17 @@ body.dark .form-message.good {
 #back-to-top.show {
   display: block;
 }
+
+/* ===== Cookie greeting ===== */
+.greeting {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1rem 1.25rem;
+  margin: 1.5rem 0;
+}
+
+.greeting input {
+  max-width: 100%;
+}
