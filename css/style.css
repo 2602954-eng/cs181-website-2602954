@@ -388,3 +388,33 @@ body.dark {
   background: #ffffff;
   color: var(--primary);
 }
+
+/* ===== Form validation messages ===== */
+.error {
+  display: block;
+  color: #c0392b;
+  font-size: 0.9rem;
+  min-height: 1.2rem;
+}
+
+.form-message {
+  font-weight: 600;
+  margin-top: 1rem;
+}
+
+.form-message.good {
+  color: #1e7e34;
+}
+
+.form-message.bad {
+  color: #c0392b;
+}
+
+body.dark .error,
+body.dark .form-message.bad {
+  color: #ff8a80;
+}
+
+body.dark .form-message.good {
+  color: #7be08a;
+}
