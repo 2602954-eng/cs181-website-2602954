@@ -118,3 +118,62 @@ if (themeToggle) {
     localStorage.setItem("theme", isDark ? "dark" : "light");
   });
 }
+
+// ===== Contact form validation =====
+const contactForm = document.getElementById("contact-form");
+
+if (contactForm) {
+  contactForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const nameValue = document.getElementById("name").value.trim();
+    const emailValue = document.getElementById("email").value.trim();
+    const topicValue = document.getElementById("topic").value;
+    const messageValue = document.getElementById("message").value.trim();
+
+    const nameError = document.getElementById("name-error");
+    const emailError = document.getElementById("email-error");
+    const topicError = document.getElementById("topic-error");
+    const messageError = document.getElementById("message-error");
+    const formMessage = document.getElementById("form-message");
+
+    nameError.textContent = "";
+    emailError.textContent = "";
+    topicError.textContent = "";
+    messageError.textContent = "";
+    formMessage.textContent = "";
+    formMessage.className = "form-message";
+
+    let isValid = true;
+
+    if (nameValue.length < 2) {
+      nameError.textContent = "Please enter your name (at least 2 letters).";
+      isValid = false;
+    }
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(emailValue)) {
+      emailError.textContent = "Please enter a valid email, like name@example.com.";
+      isValid = false;
+    }
+
+    if (topicValue === "") {
+      topicError.textContent = "Please choose a topic.";
+      isValid = false;
+    }
+
+    if (messageValue.length < 10) {
+      messageError.textContent = "Your message must be at least 10 characters.";
+      isValid = false;
+    }
+
+    if (isValid) {
+      formMessage.textContent = "Thank you, " + nameValue + "! Your message was sent.";
+      formMessage.classList.add("good");
+      contactForm.reset();
+    } else {
+      formMessage.textContent = "Please fix the errors above.";
+      formMessage.classList.add("bad");
+    }
+  });
+}
