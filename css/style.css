@@ -446,3 +446,14 @@ body.dark .form-message.good {
 .greeting input {
   max-width: 100%;
 }
+/* ===== Final layout fixes ===== */
+body {
+  overflow-wrap: break-word;
+}
+
+@media (min-width: 900px) {
+  main {
+    padding: 2rem;
+  }
+}
+
